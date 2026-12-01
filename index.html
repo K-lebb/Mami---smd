@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CROMA — A Matemática das Cores</title>
+  <title>MAMI — Matemática Aplicada à Multimídia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
@@ -13,9 +13,10 @@
   <header class="header">
     <div class="logo">
       <span class="logo-mark">◐</span>
-      <span class="logo-text">CROMA</span>
+      <span class="logo-text">MAMI <small>LABORATÓRIO DIGITAL</small></span>
     </div>
     <nav class="nav">
+      <a href="#pixels">Pixels</a>
       <a href="#rgb">RGB / HEX</a>
       <a href="#circulo">Círculo Cromático</a>
       <a href="#contraste">Contraste</a>
@@ -25,13 +26,14 @@
 
   <section class="hero">
     <div class="hero-content">
-      <h1>A matemática<br /><span class="gradient-text">das cores</span></h1>
+      <span class="eyebrow">MATEMÁTICA APLICADA À MULTIMÍDIA</span>
+      <h1>Da matemática<br />à <span class="gradient-text">imagem na tela.</span></h1>
       <p>
-        Explore como vetores, ângulos, proporções e funções estão por trás
-        das cores que você vê na tela. Mexa nos valores, observe os resultados
-        e descubra a matemática escondida no design.
+        Um laboratório visual para explorar como pixels, resolução, cor e
+        processamento formam as imagens digitais. Ajuste os valores e observe
+        o que o computador apresenta na tela.
       </p>
-      <a href="#rgb" class="btn-primary">Começar a explorar →</a>
+      <a href="#pixels" class="btn-primary">Explorar o laboratório <span aria-hidden="true">↘</span></a>
     </div>
     <div class="hero-visual">
       <div class="color-orb orb-1"></div>
@@ -40,9 +42,31 @@
     </div>
   </section>
 
+  <section id="pixels" class="module pixel-module">
+    <div class="module-header">
+      <h2>Uma imagem é uma grade de pixels</h2>
+      <p>Pixel é a menor unidade de cor de uma imagem raster. Cada célula guarda valores de cor e uma posição (x, y). Aumente a resolução para ver como mais amostras revelam detalhes.</p>
+    </div>
+    <div class="pixel-lab">
+      <div class="pixel-stage">
+        <canvas id="pixelCanvas" width="320" height="240" role="img" aria-label="Ilustração formada por uma matriz de pixels"></canvas>
+        <div class="pixel-readout"><span id="pixelResolution">16 × 12</span><span id="pixelCount">192 pixels</span></div>
+      </div>
+      <div class="pixel-controls">
+        <h3>Explore a resolução</h3>
+        <p>A resolução indica quantas colunas e linhas compõem a imagem.</p>
+        <label for="resolutionSlider">Grade: <output id="resolutionLabel">16 × 12</output></label>
+        <input type="range" id="resolutionSlider" min="4" max="48" value="16" aria-describedby="resolutionHint">
+        <small id="resolutionHint">Arraste para adicionar ou remover pixels.</small>
+        <div class="pixel-matrix"><span class="matrix-label">MATRIZ RGB · AMOSTRA</span><code id="matrixSample">[ 255, 122, 61 ]</code><span id="pixelCoordinates">célula (8, 6)</span></div>
+        <p class="pixel-note">A grade aumenta o número de amostras. A imagem fica mais definida, mas também exige mais dados para representar cada ponto.</p>
+      </div>
+    </div>
+    <div class="render-strip"><div><span class="module-tag">Do dado à tela</span><h3>Como a imagem aparece?</h3><p>O programa lê os valores da matriz, associa cada posição a uma cor e desenha as células na tela. A grade à esquerda mostra os dados; à direita, a imagem resultante.</p></div><div class="render-flow" aria-label="Fluxo de renderização: valores RGB, matriz de pixels e imagem na tela"><span>valores RGB</span><b aria-hidden="true">→</b><span>matriz</span><b aria-hidden="true">→</b><span>imagem renderizada</span></div></div>
+  </section>
+
   <section id="rgb" class="module">
     <div class="module-header">
-      <span class="module-tag">Módulo 01</span>
       <h2>RGB & HEX</h2>
       <p>
         Uma cor digital é um <strong>vetor tridimensional</strong> (R, G, B),
@@ -79,7 +103,6 @@
 
   <section id="circulo" class="module alt">
     <div class="module-header">
-      <span class="module-tag">Módulo 02</span>
       <h2>Círculo Cromático</h2>
       <p>
         As cores podem ser posicionadas em uma circunferência pelo seu
@@ -115,7 +138,6 @@
 
   <section id="contraste" class="module">
     <div class="module-header">
-      <span class="module-tag">Módulo 03</span>
       <h2>Contraste & Acessibilidade</h2>
       <p>
         A <strong>razão de contraste</strong> entre texto e fundo é calculada
@@ -151,7 +173,6 @@
 
   <section id="paletas" class="module alt">
     <div class="module-header">
-      <span class="module-tag">Módulo 04</span>
       <h2>Gerador de Paletas</h2>
       <p>
         Uma paleta pode nascer da <strong>interpolação</strong> entre duas
@@ -179,7 +200,6 @@
 
     <section id="estatistica" class="module">
     <div class="module-header">
-        <span class="module-tag">Módulo 05</span>
         <h2>Estatística dos Tons de Cinza</h2>
         <p>
         Cada pixel pode ser convertido em um <strong>tom de cinza</strong> pela

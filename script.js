@@ -33,6 +33,57 @@ function hslToHex(h, s, l) {
   return rgbToHex(r, g, b);
 }
 
+// Experiência de pixels: a mesma cena é reconstruída em diferentes resoluções.
+const pixelCanvas = document.getElementById('pixelCanvas');
+if (pixelCanvas) {
+  const pixelContext = pixelCanvas.getContext('2d');
+  const resolutionSlider = document.getElementById('resolutionSlider');
+  const resolutionLabel = document.getElementById('resolutionLabel');
+  const pixelResolution = document.getElementById('pixelResolution');
+  const pixelCount = document.getElementById('pixelCount');
+  const matrixSample = document.getElementById('matrixSample');
+  const pixelCoordinates = document.getElementById('pixelCoordinates');
+
+  function paintPixelScene() {
+    const columns = Number(resolutionSlider.value);
+    const rows = Math.max(3, Math.round(columns * 0.75));
+    const cellWidth = pixelCanvas.width / columns;
+    const cellHeight = pixelCanvas.height / rows;
+    pixelContext.clearRect(0, 0, pixelCanvas.width, pixelCanvas.height);
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < columns; x++) {
+        const nx = (x / (columns - 1)) * 2 - 1;
+        const ny = (y / (rows - 1)) * 2 - 1;
+        const inSun = (nx + 0.48) ** 2 + (ny + 0.28) ** 2 < 0.15;
+        const inHill = ny > 0.25 + 0.28 * Math.sin(nx * 3.1);
+        const color = inSun ? '#ffb454' : inHill ? '#6a4cf5' : '#13263a';
+        pixelContext.fillStyle = color;
+        pixelContext.fillRect(Math.floor(x * cellWidth), Math.floor(y * cellHeight), Math.ceil(cellWidth), Math.ceil(cellHeight));
+      }
+    }
+    pixelContext.strokeStyle = 'rgba(255,255,255,.14)';
+    pixelContext.lineWidth = 1;
+    for (let x = 0; x <= columns; x++) {
+      const px = Math.round(x * cellWidth) + 0.5;
+      pixelContext.beginPath(); pixelContext.moveTo(px, 0); pixelContext.lineTo(px, pixelCanvas.height); pixelContext.stroke();
+    }
+    for (let y = 0; y <= rows; y++) {
+      const py = Math.round(y * cellHeight) + 0.5;
+      pixelContext.beginPath(); pixelContext.moveTo(0, py); pixelContext.lineTo(pixelCanvas.width, py); pixelContext.stroke();
+    }
+    const sampleX = Math.floor(columns / 2), sampleY = Math.floor(rows / 2);
+    const nx = (sampleX / (columns - 1)) * 2 - 1, ny = (sampleY / (rows - 1)) * 2 - 1;
+    const sample = (nx + 0.48) ** 2 + (ny + 0.28) ** 2 < 0.15 ? '255, 180, 84' : ny > 0.25 + 0.28 * Math.sin(nx * 3.1) ? '106, 76, 245' : '19, 38, 58';
+    resolutionLabel.textContent = `${columns} × ${rows}`;
+    pixelResolution.textContent = `${columns} × ${rows}`;
+    pixelCount.textContent = `${(columns * rows).toLocaleString('pt-BR')} pixels`;
+    matrixSample.textContent = `[ ${sample} ]`;
+    pixelCoordinates.textContent = `célula (${sampleX}, ${sampleY})`;
+  }
+  resolutionSlider.addEventListener('input', paintPixelScene);
+  paintPixelScene();
+}
+
 
 const rangeR = document.getElementById('rangeR');
 const rangeG = document.getElementById('rangeG');
